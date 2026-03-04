@@ -1,0 +1,43 @@
+{% extends "admin/adminbase.html" %}
+{% block content %}
+
+<h2>Student Details</h2>
+
+<table class="table table-dark table-hover">
+  <thead class="table-dark">
+    <tr>
+      <th scope="col">#</th>
+      <th scope="col">Name</th>
+      <th scope="col">Specialization</th>
+        <th scope="col">Phone Number</th>
+        <th scope="col">Email</th>
+        <th scope="col">Experience Year</th>
+        <th scope="col">Qualification</th>
+        <th scope="col">Start_time</th>
+        <th scope="col">End_time</th>
+
+
+
+    </tr>
+  </thead>
+  <tbody>
+    {% for i in data %}
+    <tr>
+      <th scope="row">{{ forloop.counter }}</th>
+      <td>{{ i.name }}</td>
+      <td>{{ i.specialization }}</td>
+      <td>{{ i.phone  }}</td>
+      <td>{{ i.email  }}</td>
+      <td>{{ i.experience_year  }}</td>
+      <td>{{ i.qualification  }}</td>
+      <td>{{ i.start_time  }}</td>
+      <td>{{ i.end_time  }}</td>
+
+    </tr>
+    {% empty %}
+
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}

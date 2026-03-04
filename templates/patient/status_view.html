@@ -1,0 +1,40 @@
+{% extends "patient/patientbase.html" %}
+{% block content %}
+
+<h2> Status View</h2>
+
+<table class="table table-striped">
+  <thead class="table-dark">
+    <tr>
+      <th scope="col">#</th>
+       <th scope="col">Appointment Details</th>
+      <th scope="col">Date</th>
+      <th scope="col"> Time</th>
+        <th scope="col">Status</th>
+
+
+
+    </tr>
+  </thead>
+  <tbody>
+    {% for i in data %}
+    <tr>
+      <th scope="row">{{ forloop.counter }}</th>
+       <td>{{ i.appointment_details }}</td>
+      <td>{{ i.date }}</td>
+      <td>{{ i.time }}</td>
+         <td>{{ i.status }}</td>
+
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="3" class="text-center text-muted">No data available</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+</body>
+</html>
+
+{% endblock %}

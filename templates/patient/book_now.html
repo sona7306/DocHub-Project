@@ -1,0 +1,49 @@
+{% extends "patient/patientbase.html" %}
+
+{% block content %}
+<div class="container mt-4">
+  <h3 class="mb-4">🎫 My Token</h3>
+
+  <div class="row">
+
+    {% for i in data %}
+    <div class="col-md-4 mb-4">
+      <div class="card shadow h-100 border-success">
+
+        <div class="card-header bg-success text-white">
+          <strong>Appointment {{ i.appointment_details.doctor }}</strong>
+        </div>
+
+        <div class="card-body">
+          <p><strong>Date:</strong> {{ i.date }}</p>
+          <p><strong>Time :</strong> {{ i.time }}</p>
+
+
+          <!-- ✅ CONDITION ഇവിടെ -->
+          {% if i.status == "pending" %}
+              <a href="{% url 'booking_view'  %}"
+                 class="btn btn-success btn-sm mt-2">
+                 ✅ Confirm
+              </a>
+
+          {% elif i.status == "accepted" %}
+              <span class="badge bg-success mt-2">Accepted ✅</span>
+
+          {% else %}
+              <span class="badge bg-danger mt-2">Token Not Available❌</span>
+          {% endif %}
+
+        </div>
+
+      </div>
+    </div>
+
+    {% empty %}
+    <div class="col-12 text-center text-muted">
+      <h5>No Token booked yet</h5>
+    </div>
+    {% endfor %}
+
+  </div>
+</div>
+{% endblock %}

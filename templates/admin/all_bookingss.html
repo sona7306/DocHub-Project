@@ -1,0 +1,39 @@
+{% extends "admin/adminbase.html" %}
+{% block content %}
+
+<h2>My Bookings</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Doctor</th>
+            <th>Date</th>
+            <th> Time</th>
+            <th>Response</th>
+        </tr>
+    </thead>
+    <tbody>
+
+        {% for booking in data %}
+        <tr>
+            <td>{{ booking.DoctorAvailability.doctor }}</td>
+            <td>{{ booking.DoctorAvailability.date }}</td>
+            <td>{{ booking.DoctorAvailability.time }}</td>
+            <td>{{ booking.status }}</td>
+              <td>
+    <a href="{% url 'booking_status' booking.id %}" class="btn btn-primary btn-sm">
+        Response
+    </a>
+</td>
+
+        </tr>
+        {% empty %}
+        <tr>
+
+        </tr>
+        {% endfor %}
+
+    </tbody>
+</table>
+
+{% endblock %}

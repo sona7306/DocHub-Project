@@ -1,0 +1,45 @@
+{% extends "patient/patientbase.html" %}
+{% block content %}
+
+<h2>My Bookings</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Doctor</th>
+            <th>Date</th>
+            <th>Start Time</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+
+        {% for booking in data %}
+        <tr>
+            <td>{{ booking.DoctorAvailability.doctor }}</td>
+            <td>{{ booking.DoctorAvailability.date }}</td>
+            <td>{{ booking.DoctorAvailability.time }}</td>
+            <td>{{booking.status}}</td>
+            <td>
+            {% if DoctorAvailability.is_booked %}
+    <a href="{% url 'booking_status' doctoravailability.id %}" class="btn btn-success">
+        Book Now
+    </a>
+
+{% endif %}
+</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5" class="text-center">
+                No bookings found
+            </td>
+        </tr>
+
+
+        {% endfor %}
+
+    </tbody>
+</table>
+
+{% endblock %}

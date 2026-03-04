@@ -1,13 +1,12 @@
-<!DOCTYPE html>
 {% load static %}
 {% load crispy_forms_tags %}
-
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <!-- Required meta tags -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title>Corona Admin</title>
+    <title>DOC_HUB</title>
     <!-- plugins:css -->
     <link rel="stylesheet" href=" {% static 'assets/vendors/mdi/css/materialdesignicons.min.css' %} ">
     <link rel="stylesheet" href=" {% static 'assets/vendors/css/vendor.bundle.base.css' %} ">
@@ -29,10 +28,33 @@
     <div class="container-scroller">
       <!-- partial:partials/_sidebar.html -->
       <nav class="sidebar sidebar-offcanvas" id="sidebar">
-        <div class="sidebar-brand-wrapper d-none d-lg-flex align-items-center justify-content-center fixed-top">
-          <a class="sidebar-brand brand-logo" href=" {% static 'index.html' %} "><img src=" {% static 'assets/images/logo.svg' %} " alt="logo" /></a>
-          <a class="sidebar-brand brand-logo-mini" href=" {% static 'index.html' %} "><img src=" {% static 'assets/images/logo-mini.svg' %} " alt="logo" /></a>
-        </div>
+<div class="sidebar-brand-wrapper d-none d-lg-flex align-items-center justify-content-center fixed-top">
+
+  <!-- DOCHUB MAIN LOGO -->
+  <a class="sidebar-brand brand-logo" href="#">
+    <span style="
+        font-size: 26px;
+        font-weight: 900;
+        letter-spacing: 2px;
+        color: #4B49AC;
+        font-family: 'Segoe UI', sans-serif;
+    ">
+      DOCHUB
+    </span>
+  </a>
+
+  <!-- MINI LOGO -->
+  <a class="sidebar-brand brand-logo-mini" href="#">
+    <span style="
+        font-size: 16px;
+        font-weight: 900;
+        color: #4B49AC;
+    ">
+      DH
+    </span>
+  </a>
+
+</div>
         <ul class="nav">
           <li class="nav-item profile">
             <div class="profile-desc">
@@ -168,55 +190,98 @@
 <!--              <span class="menu-title">Documentation</span>-->
 <!--            </a>-->
 <!--          </li>-->
+
+
+
+
+
+
+
+
+<li class="nav-item menu-items">
+            <a class="nav-link" href="{% url 'patient_profile' %}">
+              <span class="menu-icon">
+                <i class="mdi mdi-file-document-box"></i>
+              </span>
+              <span class="menu-title">PATIENT PROFILE</span>
+            </a>
+          </li>
+
+
+  <li class="nav-item menu-items">
+            <a class="nav-link" href="{% url 'patient_lists' %}">
+              <span class="menu-icon">
+                <i class="mdi mdi-file-document-box"></i>
+              </span>
+              <span class="menu-title">PATIENT LIST</span>
+            </a>
+          </li>
+
+
+<li class="nav-item menu-items">
+            <a class="nav-link" href="{% url 'appointment_add' %}">
+              <span class="menu-icon">
+                <i class="mdi mdi-file-document-box"></i>
+              </span>
+              <span class="menu-title">APPOINTMENT ADD</span>
+            </a>
+          </li>
+
+
+<li class="nav-item menu-items">
+            <a class="nav-link" href="{% url 'availability' %}">
+              <span class="menu-icon">
+                <i class="mdi mdi-file-document-box"></i>
+              </span>
+              <span class="menu-title">AVAILABILITY</span>
+            </a>
+          </li>
+
+
+
+   <li class="nav-item menu-items">
+            <a class="nav-link" href="{% url 'status_view' %}">
+              <span class="menu-icon">
+                <i class="mdi mdi-file-document-box"></i>
+              </span>
+              <span class="menu-title">VIEW STATUS</span>
+            </a>
+          </li>
+
+
             <li class="nav-item menu-items">
-            <a class="nav-link" href="{% url 'passenger_profile' %}">
-              <span class="menu-icon">
-                <i class="mdi mdi-file-document-box"></i>
-              </span>
-              <span class="menu-title">PASSENGER PROFILE</span>
-            </a>
-          </li>
-
-            <li class="nav-item menu-items">
-            <a class="nav-link" href="{% url 'passbus_list' %}">
-              <span class="menu-icon">
-                <i class="mdi mdi-file-document-box"></i>
-              </span>
-              <span class="menu-title">PASSBUS LIST </span>
-            </a>
-          </li>
-
-             <li class="nav-item menu-items">
-            <a class="nav-link" href="{% url 'trip_lists' %}">
-              <span class="menu-icon">
-                <i class="mdi mdi-file-document-box"></i>
-              </span>
-              <span class="menu-title">TRIP LISTS </span>
-            </a>
-          </li>
-
-
+       <a class="nav-link" href="{% url 'appointment_view' %}">
+           <span class="menu-icon">
+               <i class="mdi mdi-file-document-box"></i>
+           </span>
+           <span class="menu-title">APPOINTMENT VIEW</span>
+       </a>
+   </li>
 
 
             <li class="nav-item menu-items">
-            <a class="nav-link" href="{% url 'cart_view' %}">
-              <span class="menu-icon">
-                <i class="mdi mdi-file-document-box"></i>
-              </span>
-              <span class="menu-title">FAVOURITES </span>
-            </a>
-          </li>
+       <a class="nav-link" href="{% url 'booking_view'  %}">
+           <span class="menu-icon">
+               <i class="mdi mdi-file-document-box"></i>
+           </span>
+           <span class="menu-title">MY BOOKING</span>
+       </a>
+   </li>
 
 
 
-             <li class="nav-item menu-items">
-            <a class="nav-link" href="{% url 'my_tickets' %}">
-              <span class="menu-icon">
-                <i class="mdi mdi-file-document-box"></i>
-              </span>
-              <span class="menu-title">MY TICKETS </span>
-            </a>
-          </li>
+
+
+   <li class="nav-item menu-items">
+       <a class="nav-link" href="{% url 'Log_out' %}">
+           <span class="menu-icon">
+               <i class="mdi mdi-file-document-box"></i>
+           </span>
+           <span class="menu-title">LOG OUT</span>
+       </a>
+   </li>
+
+
 
 
         </ul>
@@ -395,17 +460,7 @@
                       <p class="preview-subject mb-1">Settings</p>
                     </div>
                   </a>
-                  <div class="dropdown-divider"></div>
-                  <a href="{% url 'Log_out' %}" class="dropdown-item preview-item">
-                    <div class="preview-thumbnail">
-                      <div class="preview-icon bg-dark rounded-circle">
-                        <i class="mdi mdi-logout text-danger"></i>
-                      </div>
-                    </div>
-                    <div class="preview-item-content">
-                      <p class="preview-subject mb-1">Log out</p>
-                    </div>
-                  </a>
+
                   <div class="dropdown-divider"></div>
                   <p class="p-3 mb-0 text-center">Advanced settings</p>
                 </div>
@@ -713,148 +768,146 @@
             </div>
             <div class="row ">
               <div class="col-12 grid-margin">
-                <div class="card">
-                  <div class="card-body">
-                    <h4 class="card-title">WELCOME</h4>
+<!--                <div class="card">-->
+<!--                  <div class="card-body">-->
+<!--&lt;!&ndash;                    <h4 class="card-title">WELCOME</h4>&ndash;&gt;-->
                       {% block content %}
-
-
                       {% endblock %}
-<!--                    <div class="table-responsive">-->
-<!--                      <table class="table">-->
-<!--                        <thead>-->
-<!--                          <tr>-->
-<!--                            <th>-->
-<!--                              <div class="form-check form-check-muted m-0">-->
-<!--                                <label class="form-check-label">-->
-<!--                                  <input type="checkbox" class="form-check-input">-->
-<!--                                </label>-->
-<!--                              </div>-->
-<!--                            </th>-->
-<!--                            <th> Client Name </th>-->
-<!--                            <th> Order No </th>-->
-<!--                            <th> Product Cost </th>-->
-<!--                            <th> Project </th>-->
-<!--                            <th> Payment Mode </th>-->
-<!--                            <th> Start Date </th>-->
-<!--                            <th> Payment Status </th>-->
-<!--                          </tr>-->
-<!--                        </thead>-->
-<!--                        <tbody>-->
-<!--                          <tr>-->
-<!--                            <td>-->
-<!--                              <div class="form-check form-check-muted m-0">-->
-<!--                                <label class="form-check-label">-->
-<!--                                  <input type="checkbox" class="form-check-input">-->
-<!--                                </label>-->
-<!--                              </div>-->
-<!--                            </td>-->
-<!--                            <td>-->
-<!--                              <img src=" {% static 'assets/images/faces/face1.jpg' %} " alt="image" />-->
-<!--                              <span class="pl-2">Henry Klein</span>-->
-<!--                            </td>-->
-<!--                            <td> 02312 </td>-->
-<!--                            <td> $14,500 </td>-->
-<!--                            <td> Dashboard </td>-->
-<!--                            <td> Credit card </td>-->
-<!--                            <td> 04 Dec 2019 </td>-->
-<!--                            <td>-->
-<!--                              <div class="badge badge-outline-success">Approved</div>-->
-<!--                            </td>-->
-<!--                          </tr>-->
-<!--                          <tr>-->
-<!--                            <td>-->
-<!--                              <div class="form-check form-check-muted m-0">-->
-<!--                                <label class="form-check-label">-->
-<!--                                  <input type="checkbox" class="form-check-input">-->
-<!--                                </label>-->
-<!--                              </div>-->
-<!--                            </td>-->
-<!--                            <td>-->
-<!--                              <img src=" {% static 'assets/images/faces/face2.jpg' %} " alt="image" />-->
-<!--                              <span class="pl-2">Estella Bryan</span>-->
-<!--                            </td>-->
-<!--                            <td> 02312 </td>-->
-<!--                            <td> $14,500 </td>-->
-<!--                            <td> Website </td>-->
-<!--                            <td> Cash on delivered </td>-->
-<!--                            <td> 04 Dec 2019 </td>-->
-<!--                            <td>-->
-<!--                              <div class="badge badge-outline-warning">Pending</div>-->
-<!--                            </td>-->
-<!--                          </tr>-->
-<!--                          <tr>-->
-<!--                            <td>-->
-<!--                              <div class="form-check form-check-muted m-0">-->
-<!--                                <label class="form-check-label">-->
-<!--                                  <input type="checkbox" class="form-check-input">-->
-<!--                                </label>-->
-<!--                              </div>-->
-<!--                            </td>-->
-<!--                            <td>-->
-<!--                              <img src=" {% static 'assets/images/faces/face5.jpg' %} " alt="image" />-->
-<!--                              <span class="pl-2">Lucy Abbott</span>-->
-<!--                            </td>-->
-<!--                            <td> 02312 </td>-->
-<!--                            <td> $14,500 </td>-->
-<!--                            <td> App design </td>-->
-<!--                            <td> Credit card </td>-->
-<!--                            <td> 04 Dec 2019 </td>-->
-<!--                            <td>-->
-<!--                              <div class="badge badge-outline-danger">Rejected</div>-->
-<!--                            </td>-->
-<!--                          </tr>-->
-<!--                          <tr>-->
-<!--                            <td>-->
-<!--                              <div class="form-check form-check-muted m-0">-->
-<!--                                <label class="form-check-label">-->
-<!--                                  <input type="checkbox" class="form-check-input">-->
-<!--                                </label>-->
-<!--                              </div>-->
-<!--                            </td>-->
-<!--                            <td>-->
-<!--                              <img src=" {% static 'assets/images/faces/face3.jpg' %} " alt="image" />-->
-<!--                              <span class="pl-2">Peter Gill</span>-->
-<!--                            </td>-->
-<!--                            <td> 02312 </td>-->
-<!--                            <td> $14,500 </td>-->
-<!--                            <td> Development </td>-->
-<!--                            <td> Online Payment </td>-->
-<!--                            <td> 04 Dec 2019 </td>-->
-<!--                            <td>-->
-<!--                              <div class="badge badge-outline-success">Approved</div>-->
-<!--                            </td>-->
-<!--                          </tr>-->
-<!--                          <tr>-->
-<!--                            <td>-->
-<!--                              <div class="form-check form-check-muted m-0">-->
-<!--                                <label class="form-check-label">-->
-<!--                                  <input type="checkbox" class="form-check-input">-->
-<!--                                </label>-->
-<!--                              </div>-->
-<!--                            </td>-->
-<!--                            <td>-->
-<!--                              <img src=" {% static 'assets/images/faces/face4.jpg' %} " alt="image" />-->
-<!--                              <span class="pl-2">Sallie Reyes</span>-->
-<!--                            </td>-->
-<!--                            <td> 02312 </td>-->
-<!--                            <td> $14,500 </td>-->
-<!--                            <td> Website </td>-->
-<!--                            <td> Credit card </td>-->
-<!--                            <td> 04 Dec 2019 </td>-->
-<!--                            <td>-->
-<!--                              <div class="badge badge-outline-success">Approved</div>-->
-<!--                            </td>-->
-<!--                          </tr>-->
-<!--                        </tbody>-->
-<!--                      </table>-->
-<!--                    </div>-->
-                  </div>
-                </div>
+<!--&lt;!&ndash;                    <div class="table-responsive">&ndash;&gt;-->
+<!--&lt;!&ndash;                      <table class="table">&ndash;&gt;-->
+<!--&lt;!&ndash;                        <thead>&ndash;&gt;-->
+<!--&lt;!&ndash;                          <tr>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <th>&ndash;&gt;-->
+<!--&lt;!&ndash;                              <div class="form-check form-check-muted m-0">&ndash;&gt;-->
+<!--&lt;!&ndash;                                <label class="form-check-label">&ndash;&gt;-->
+<!--&lt;!&ndash;                                  <input type="checkbox" class="form-check-input">&ndash;&gt;-->
+<!--&lt;!&ndash;                                </label>&ndash;&gt;-->
+<!--&lt;!&ndash;                              </div>&ndash;&gt;-->
+<!--&lt;!&ndash;                            </th>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <th> Client Name </th>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <th> Order No </th>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <th> Product Cost </th>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <th> Project </th>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <th> Payment Mode </th>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <th> Start Date </th>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <th> Payment Status </th>&ndash;&gt;-->
+<!--&lt;!&ndash;                          </tr>&ndash;&gt;-->
+<!--&lt;!&ndash;                        </thead>&ndash;&gt;-->
+<!--&lt;!&ndash;                        <tbody>&ndash;&gt;-->
+<!--&lt;!&ndash;                          <tr>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <td>&ndash;&gt;-->
+<!--&lt;!&ndash;                              <div class="form-check form-check-muted m-0">&ndash;&gt;-->
+<!--&lt;!&ndash;                                <label class="form-check-label">&ndash;&gt;-->
+<!--&lt;!&ndash;                                  <input type="checkbox" class="form-check-input">&ndash;&gt;-->
+<!--&lt;!&ndash;                                </label>&ndash;&gt;-->
+<!--&lt;!&ndash;                              </div>&ndash;&gt;-->
+<!--&lt;!&ndash;                            </td>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <td>&ndash;&gt;-->
+<!--&lt;!&ndash;                              <img src=" {% static 'assets/images/faces/face1.jpg' %} " alt="image" />&ndash;&gt;-->
+<!--&lt;!&ndash;                              <span class="pl-2">Henry Klein</span>&ndash;&gt;-->
+<!--&lt;!&ndash;                            </td>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <td> 02312 </td>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <td> $14,500 </td>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <td> Dashboard </td>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <td> Credit card </td>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <td> 04 Dec 2019 </td>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <td>&ndash;&gt;-->
+<!--&lt;!&ndash;                              <div class="badge badge-outline-success">Approved</div>&ndash;&gt;-->
+<!--&lt;!&ndash;                            </td>&ndash;&gt;-->
+<!--&lt;!&ndash;                          </tr>&ndash;&gt;-->
+<!--&lt;!&ndash;                          <tr>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <td>&ndash;&gt;-->
+<!--&lt;!&ndash;                              <div class="form-check form-check-muted m-0">&ndash;&gt;-->
+<!--&lt;!&ndash;                                <label class="form-check-label">&ndash;&gt;-->
+<!--&lt;!&ndash;                                  <input type="checkbox" class="form-check-input">&ndash;&gt;-->
+<!--&lt;!&ndash;                                </label>&ndash;&gt;-->
+<!--&lt;!&ndash;                              </div>&ndash;&gt;-->
+<!--&lt;!&ndash;                            </td>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <td>&ndash;&gt;-->
+<!--&lt;!&ndash;                              <img src=" {% static 'assets/images/faces/face2.jpg' %} " alt="image" />&ndash;&gt;-->
+<!--&lt;!&ndash;                              <span class="pl-2">Estella Bryan</span>&ndash;&gt;-->
+<!--&lt;!&ndash;                            </td>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <td> 02312 </td>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <td> $14,500 </td>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <td> Website </td>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <td> Cash on delivered </td>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <td> 04 Dec 2019 </td>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <td>&ndash;&gt;-->
+<!--&lt;!&ndash;                              <div class="badge badge-outline-warning">Pending</div>&ndash;&gt;-->
+<!--&lt;!&ndash;                            </td>&ndash;&gt;-->
+<!--&lt;!&ndash;                          </tr>&ndash;&gt;-->
+<!--&lt;!&ndash;                          <tr>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <td>&ndash;&gt;-->
+<!--&lt;!&ndash;                              <div class="form-check form-check-muted m-0">&ndash;&gt;-->
+<!--&lt;!&ndash;                                <label class="form-check-label">&ndash;&gt;-->
+<!--&lt;!&ndash;                                  <input type="checkbox" class="form-check-input">&ndash;&gt;-->
+<!--&lt;!&ndash;                                </label>&ndash;&gt;-->
+<!--&lt;!&ndash;                              </div>&ndash;&gt;-->
+<!--&lt;!&ndash;                            </td>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <td>&ndash;&gt;-->
+<!--&lt;!&ndash;                              <img src=" {% static 'assets/images/faces/face5.jpg' %} " alt="image" />&ndash;&gt;-->
+<!--&lt;!&ndash;                              <span class="pl-2">Lucy Abbott</span>&ndash;&gt;-->
+<!--&lt;!&ndash;                            </td>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <td> 02312 </td>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <td> $14,500 </td>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <td> App design </td>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <td> Credit card </td>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <td> 04 Dec 2019 </td>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <td>&ndash;&gt;-->
+<!--&lt;!&ndash;                              <div class="badge badge-outline-danger">Rejected</div>&ndash;&gt;-->
+<!--&lt;!&ndash;                            </td>&ndash;&gt;-->
+<!--&lt;!&ndash;                          </tr>&ndash;&gt;-->
+<!--&lt;!&ndash;                          <tr>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <td>&ndash;&gt;-->
+<!--&lt;!&ndash;                              <div class="form-check form-check-muted m-0">&ndash;&gt;-->
+<!--&lt;!&ndash;                                <label class="form-check-label">&ndash;&gt;-->
+<!--&lt;!&ndash;                                  <input type="checkbox" class="form-check-input">&ndash;&gt;-->
+<!--&lt;!&ndash;                                </label>&ndash;&gt;-->
+<!--&lt;!&ndash;                              </div>&ndash;&gt;-->
+<!--&lt;!&ndash;                            </td>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <td>&ndash;&gt;-->
+<!--&lt;!&ndash;                              <img src=" {% static 'assets/images/faces/face3.jpg' %} " alt="image" />&ndash;&gt;-->
+<!--&lt;!&ndash;                              <span class="pl-2">Peter Gill</span>&ndash;&gt;-->
+<!--&lt;!&ndash;                            </td>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <td> 02312 </td>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <td> $14,500 </td>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <td> Development </td>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <td> Online Payment </td>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <td> 04 Dec 2019 </td>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <td>&ndash;&gt;-->
+<!--&lt;!&ndash;                              <div class="badge badge-outline-success">Approved</div>&ndash;&gt;-->
+<!--&lt;!&ndash;                            </td>&ndash;&gt;-->
+<!--&lt;!&ndash;                          </tr>&ndash;&gt;-->
+<!--&lt;!&ndash;                          <tr>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <td>&ndash;&gt;-->
+<!--&lt;!&ndash;                              <div class="form-check form-check-muted m-0">&ndash;&gt;-->
+<!--&lt;!&ndash;                                <label class="form-check-label">&ndash;&gt;-->
+<!--&lt;!&ndash;                                  <input type="checkbox" class="form-check-input">&ndash;&gt;-->
+<!--&lt;!&ndash;                                </label>&ndash;&gt;-->
+<!--&lt;!&ndash;                              </div>&ndash;&gt;-->
+<!--&lt;!&ndash;                            </td>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <td>&ndash;&gt;-->
+<!--&lt;!&ndash;                              <img src=" {% static 'assets/images/faces/face4.jpg' %} " alt="image" />&ndash;&gt;-->
+<!--&lt;!&ndash;                              <span class="pl-2">Sallie Reyes</span>&ndash;&gt;-->
+<!--&lt;!&ndash;                            </td>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <td> 02312 </td>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <td> $14,500 </td>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <td> Website </td>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <td> Credit card </td>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <td> 04 Dec 2019 </td>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <td>&ndash;&gt;-->
+<!--&lt;!&ndash;                              <div class="badge badge-outline-success">Approved</div>&ndash;&gt;-->
+<!--&lt;!&ndash;                            </td>&ndash;&gt;-->
+<!--&lt;!&ndash;                          </tr>&ndash;&gt;-->
+<!--&lt;!&ndash;                        </tbody>&ndash;&gt;-->
+<!--&lt;!&ndash;                      </table>&ndash;&gt;-->
+<!--&lt;!&ndash;                    </div>&ndash;&gt;-->
+<!--                  </div>-->
+<!--                </div>-->
               </div>
             </div>
-<!--            <div class="row">-->
-<!--              <div class="col-md-6 col-xl-4 grid-margin stretch-card">-->
+            <div class="row">
+<!--              <div class=+"col-md-6 col-xl-4 grid-margin stretch-card">-->
 <!--                <div class="card">-->
 <!--                  <div class="card-body">-->
 <!--                    <div class="d-flex flex-row justify-content-between">-->
@@ -1121,3 +1174,13 @@
     <!-- End custom js for this page -->
   </body>
 </html>
+
+
+
+
+
+
+
+
+
+

@@ -6,7 +6,7 @@
     <!-- Required meta tags -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title>Corona Admin</title>
+    <title>DOC_HUB</title>
     <!-- plugins:css -->
     <link rel="stylesheet" href=" {% static 'assets/vendors/mdi/css/materialdesignicons.min.css' %} ">
     <link rel="stylesheet" href=" {% static 'assets/vendors/css/vendor.bundle.base.css' %} ">
@@ -29,9 +29,32 @@
       <!-- partial:partials/_sidebar.html -->
       <nav class="sidebar sidebar-offcanvas" id="sidebar">
         <div class="sidebar-brand-wrapper d-none d-lg-flex align-items-center justify-content-center fixed-top">
-          <a class="sidebar-brand brand-logo" href=" {% static 'index.html' %} "><img src=" {% static 'assets/images/logo.svg' %} " alt="logo" /></a>
-          <a class="sidebar-brand brand-logo-mini" href=" {% static 'index.html' %} "><img src=" {% static 'assets/images/logo-mini.svg' %} " alt="logo" /></a>
-        </div>
+
+  <!-- DOCHUB MAIN LOGO -->
+  <a class="sidebar-brand brand-logo" href="#">
+    <span style="
+        font-size: 26px;
+        font-weight: 900;
+        letter-spacing: 2px;
+        color: #4B49AC;
+        font-family: 'Segoe UI', sans-serif;
+    ">
+      DOCHUB
+    </span>
+  </a>
+
+  <!-- MINI LOGO -->
+  <a class="sidebar-brand brand-logo-mini" href="#">
+    <span style="
+        font-size: 16px;
+        font-weight: 900;
+        color: #4B49AC;
+    ">
+      DH
+    </span>
+  </a>
+
+</div>
         <ul class="nav">
           <li class="nav-item profile">
             <div class="profile-desc">
@@ -167,21 +190,17 @@
 <!--              <span class="menu-title">Documentation</span>-->
 <!--            </a>-->
 <!--          </li>-->
-            <li class="nav-item menu-items">
-             <a class="nav-link" href="{% url 'owner_list' %}">
-                 <span class="menu-icon">
-                     <i class="mdi mdi-file-document-box"></i>
-                 </span>
-                 <span class="menu-title"> ViewOwner</span>
-             </a>
-            </li>
+
+
+
+
 
             <li class="nav-item menu-items">
-             <a class="nav-link" href="{% url 'passenger_list' %}">
+             <a class="nav-link" href="{% url 'doctor_list' %}">
                  <span class="menu-icon">
                      <i class="mdi mdi-file-document-box"></i>
                  </span>
-                 <span class="menu-title"> ViewPassenger</span>
+                 <span class="menu-title">DOCTOR_LIST</span>
              </a>
             </li>
 
@@ -189,33 +208,89 @@
 
 
 
-            <li class="nav-item menu-items">
-            <a class="nav-link" href="{% url 'bus_lists' %}">
-              <span class="menu-icon">
-                <i class="mdi mdi-file-document-box"></i>
-              </span>
-              <span class="menu-title">BUS LIST </span>
-            </a>
-          </li>
+
 
             <li class="nav-item menu-items">
-             <a class="nav-link" href="{% url 'trip_add' %}">
+             <a class="nav-link" href="{% url 'patient_list' %}">
                  <span class="menu-icon">
                      <i class="mdi mdi-file-document-box"></i>
                  </span>
-                 <span class="menu-title">TRIP ADD</span>
+                 <span class="menu-title">PATIENT_LIST</span>
              </a>
             </li>
+
+
+
+
+
+
+            <li class="nav-item menu-items">
+             <a class="nav-link" href="{% url 'appointment_lists' %}">
+                 <span class="menu-icon">
+                     <i class="mdi mdi-file-document-box"></i>
+                 </span>
+                 <span class="menu-title">APPOINTMENT_LISTS</span>
+             </a>
+            </li>
+
+
+
+            <li class="nav-item menu-items">
+             <a class="nav-link" href="{% url 'availability_lists' %}">
+                 <span class="menu-icon">
+                     <i class="mdi mdi-file-document-box"></i>
+                 </span>
+                 <span class="menu-title">AVAILABILITY_LISTS</span>
+             </a>
+            </li>
+
+
+            <li class="nav-item menu-items">
+             <a class="nav-link" href="{% url 'status_list' %}">
+                 <span class="menu-icon">
+                     <i class="mdi mdi-file-document-box"></i>
+                 </span>
+                 <span class="menu-title">STATUS_LIST</span>
+             </a>
+            </li>
+
+
 
 
              <li class="nav-item menu-items">
-             <a class="nav-link" href="{% url 'trip_list' %}">
+             <a class="nav-link" href="{% url 'booking_list' %}">
                  <span class="menu-icon">
                      <i class="mdi mdi-file-document-box"></i>
                  </span>
-                 <span class="menu-title">TRIP LIST</span>
+                 <span class="menu-title">BOOKING_LIST</span>
              </a>
             </li>
+
+
+
+            <li class="nav-item menu-items">
+             <a class="nav-link" href="{% url 'all_bookingss' %}">
+                 <span class="menu-icon">
+                     <i class="mdi mdi-file-document-box"></i>
+                 </span>
+                 <span class="menu-title">ALL_BOOKINGS</span>
+             </a>
+            </li>
+
+
+
+
+
+
+            <li class="nav-item menu-items">
+             <a class="nav-link" href="{% url 'Log_out' %}">
+                 <span class="menu-icon">
+                     <i class="mdi mdi-file-document-box"></i>
+                 </span>
+                 <span class="menu-title">LOG OUT</span>
+             </a>
+            </li>
+
 
 
 
@@ -399,17 +474,7 @@
                       <p class="preview-subject mb-1">Settings</p>
                     </div>
                   </a>
-                  <div class="dropdown-divider"></div>
-                  <a href="{% url 'Log_out' %}" class="dropdown-item preview-item">
-                    <div class="preview-thumbnail">
-                      <div class="preview-icon bg-dark rounded-circle">
-                        <i class="mdi mdi-logout text-danger"></i>
-                      </div>
-                    </div>
-                    <div class="preview-item-content">
-                      <p class="preview-subject mb-1">Log out</p>
-                    </div>
-                  </a>
+
                   <div class="dropdown-divider"></div>
                   <p class="p-3 mb-0 text-center">Advanced settings</p>
                 </div>

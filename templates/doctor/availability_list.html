@@ -1,0 +1,46 @@
+{% extends "doctor/doctorbase.html" %}
+
+{% block content %}
+{%load crispy_forms_tags %}
+<table class="table table-bordered table-striped">
+  <thead class="table-dark">
+    <tr>
+      <th scope="col">#</th>
+        <th scope="col">Doctor</th>
+        <th scope="col">Date</th>
+         <th scope="col">Time</th>
+        <th scope="col">Is_Booked</th>
+
+
+
+
+    </tr>
+  </thead>
+  <tbody>
+    {% for i in data %}
+    <tr>
+      <th scope="row">{{ forloop.counter }}</th>
+        <td>{{ i.doctor }}</td>
+        <td>{{ i.date }}</td>
+        <td>{{ i.time }}</td>
+        <td>
+        {% if i.is_booked %}
+          <span class="text-success">Available</span>
+        {% else %}
+          <span class="text-danger">Not Available</span>
+        {% endif %}
+        </td>
+
+
+
+
+
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="3" class="text-center text-muted">No data available</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

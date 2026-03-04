@@ -1,0 +1,19 @@
+{% extends "doctor/doctorbase.html" %}
+{% block content %}
+
+<h2>Add Status</h2>
+
+<form method="post">
+    {% csrf_token %}
+
+    <label>Status:</label>
+    <select name="status" class="form-control">
+        <option value="accepted">Accepted</option>
+        <option value="rejected"> Rejeted</option>
+    </select>
+
+    <br>
+    <button type="submit" class="btn btn-success">Update</button>
+</form>
+
+{% endblock %}

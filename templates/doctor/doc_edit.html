@@ -1,0 +1,12 @@
+{% extends "doctor/doctor_profile.html" %}
+
+
+{% block content %}
+{% load crispy_forms_tags %}
+<form method='POST' enctype="multipart/form-data">
+    {% csrf_token %}
+    {{data|crispy}}
+    <button type="submit">click</button>
+
+</form>
+{% endblock %}

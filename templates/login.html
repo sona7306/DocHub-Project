@@ -106,17 +106,19 @@
                                 <label for="password" class="text-info">Password:</label><br>
                                 <input type="text" name="password" id="password" class="form-control">
                             </div>
-                            <div class="form-group">
+                              <div class="form-group">
                                 <label for="remember-me" class="text-info"><span>Remember me</span> <span><input id="remember-me" name="remember-me" type="checkbox"></span></label><br>
                                 <input type="submit" name="submit" class="btn btn-info btn-md" value="submit">
-                                  <a href="{% url 'own_add' %}" class="btn btn-info btn-md">
-        Owner Register
+                                  <a href="{% url 'doctor_add' %}" class="btn btn-info btn-md">
+        Doctor Register
     </a>
-                                 <a href="{% url 'pass_add' %}" class="btn btn-info btn-md">
-        Passenger Register
+                                  <a href="{% url 'patient_add' %}" class="btn btn-info btn-md">
+        Patient Register
     </a>
 
                             </div>
+
+
                             <div id="register-link" class="text-right">
                                 <a href="#" class="text-info">Register here</a>
                             </div>
